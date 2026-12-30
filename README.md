@@ -86,12 +86,13 @@ To mark any other coding tool as an agent, set `PUSHFUSE_AGENT=1` in the environ
 PUSHFUSE_AGENT=1 my-agent
 ```
 
-When an agent is detected, four things change:
+When an agent is detected, three things change:
 
 - `only-agents: true` applies — pushes from a shell without any of these variables skip the hook check.
 - `pushfuse reset` refuses to run (exit 2) and tells the agent to ask the person in charge.
 - The blown-fuse message tells the agent to stop and ask the person it works for, instead of telling the user to run `pushfuse reset`.
-- `pushfuse status` shows who pushed in the last 24 hours.
+
+Each counted push also records who made it, the agent's name or `person`, and `pushfuse status` lists them for each branch over the last 24 hours.
 
 This is only a hint read from the environment, not a security check. The GitHub Action does not use it — it counts every workflow run.
 
